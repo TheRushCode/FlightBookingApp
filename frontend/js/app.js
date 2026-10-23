@@ -6,10 +6,8 @@
 (function () {
     'use strict';
 
-    // Backend API Base URL
-    const API_BASE = window.location.origin.includes('http') 
-        ? window.location.origin 
-        : 'http://localhost:8080';
+    // Relative API Base: ensures all API calls (/api/flights, /api/bookings) work on the same deployed domain
+    const API_BASE = window.location.protocol.startsWith('http') ? '' : 'http://localhost:8080';
 
     const state = {
         flights: [],

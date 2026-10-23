@@ -77,36 +77,86 @@ In viva and college lab evaluations, machines often lack Maven installations, sp
 
 ---
 
-## 4. Quick Start: How to Run the Application
+## 4. How to Run & Deploy the Application
 
-### Option A: One-Click Runner (Windows)
+### Option A: Docker (Production & Render Testing)
+
+Build the lightweight multi-stage Docker image:
+```bash
+docker build -t aerolux-flight-booking .
+```
+
+Run the container locally:
+```bash
+docker run --rm -p 8080:8080 -e PORT=8080 aerolux-flight-booking
+```
+
+Open your browser at **`http://localhost:8080`**.
+
+---
+
+### Option B: Deploying on Render (Step-by-Step)
+
+Render builds and runs the application using the root `Dockerfile` and assigns a public HTTPS URL.
+
+1. **Push your repository** to GitHub:
+   ```bash
+   git add .
+   git commit -m "Configure Dockerfile and Render deployment"
+   git push origin main
+   ```
+2. Log in to [Render Dashboard](https://dashboard.render.com).
+3. Click **New +** ➔ **Web Service**.
+4. Select **Build and deploy from a Git repository** and connect:
+   `https://github.com/TheRushCode/FlightBookingApp`
+5. Configure the service settings:
+   - **Name**: `aerolux-flight-booking` (or your choice)
+   - **Region**: Closest to you (e.g., Singapore, Frankfurt, Oregon)
+   - **Branch**: `main`
+   - **Runtime**: **Docker** (Render will automatically detect the root `Dockerfile`)
+   - **Instance Type**: **Free**
+6. Click **Deploy Web Service**.
+7. Render will build the multi-stage image, allocate a dynamic `PORT`, and launch the container.
+8. Once deployment is live, your app is accessible at:
+   👉 **`https://<your-service-name>.onrender.com`**
+
+---
+
+### Option C: One-Click Runner (Windows)
 Double-click `run-server.bat` in the project root:
 ```cmd
 .\run-server.bat
 ```
 
-### Option B: Terminal (Standard Java 21)
+---
+
+### Option D: Terminal (Pure Java 21)
 Open PowerShell or Command Prompt in the project folder and run:
 ```powershell
 # 1. Compile all Java backend classes into the 'out' directory
 javac -encoding UTF-8 -d out backend/src/main/java/com/aerolux/model/*.java backend/src/main/java/com/aerolux/service/*.java backend/src/main/java/com/aerolux/server/*.java
 
-# 2. Launch the AeroLux Web & API Server
+# 2. Launch the AeroLux Web & API Server (reads PORT env var or defaults to 8080)
 java -cp out com.aerolux.server.AeroLuxHttpServer 8080
 ```
 
-### Option C: Maven / Spring Boot (If Maven is installed)
+---
+
+### Option E: Maven / Spring Boot (If Maven is installed)
 ```bash
 cd backend
 mvn spring-boot:run
 ```
 
-Once started, open your web browser at:
-👉 **`http://localhost:8080`**
-
 ---
 
-## 5. REST API Documentation
+## 5. Known Limitations & Architecture Notes
+
+- **In-Memory Storage**: Per the assignment specification, flight inventories and bookings are maintained in memory within `FlightBookingService`. When the Docker container restarts or Render spins down the free instance during inactivity, data resets to the original 3 predefined flights.
+- **Single Public URL**: Both the HTML/CSS/JS frontend and REST API are served from the same container on the same port, completely eliminating CORS issues and cross-origin configuration.
+
+
+## 6. REST API Documentation
 
 Base URL: `http://localhost:8080`
 
@@ -242,7 +292,7 @@ Base URL: `http://localhost:8080`
 
 ---
 
-## 6. Verification and Manual Testing Steps
+## 7. Verification and Manual Testing Steps
 
 | Test # | Test Scenario | Steps to Execute | Expected Result |
 | :---: | :--- | :--- | :--- |
@@ -259,13 +309,16 @@ Base URL: `http://localhost:8080`
 
 ---
 
-## 7. Project Directory Structure
+## 8. Project Directory Structure
 
 ```text
-231026/
+FlightBookingApp/
+├── Dockerfile                        <-- Production multi-stage Docker build for Render
+├── .dockerignore                     <-- Excludes git, target, out, and temporary files
+├── .gitignore                        <-- Git ignore rules for build artifacts
 ├── FlightBookingApp.java             <-- Original assignment console application (Preserved)
 ├── run-server.bat                    <-- 1-Click Windows execution script
-├── README.md                         <-- Complete documentation & viva guide
+├── README.md                         <-- Complete documentation & deployment guide
 ├── backend/
 │   ├── pom.xml                       <-- Maven configuration for Spring Boot
 │   └── src/main/
@@ -279,7 +332,7 @@ Base URL: `http://localhost:8080`
 │       │   ├── service/
 │       │   │   └── FlightBookingService.java (Business logic & validation)
 │       │   ├── server/
-│       │   │   └── AeroLuxHttpServer.java    (Zero-dependency Java 21 REST server)
+│       │   │   └── AeroLuxHttpServer.java    (Zero-dependency Java 21 REST server, 0.0.0.0 & PORT support)
 │       │   └── springboot/
 │       │       ├── FlightApiController.java       (Spring REST controller)
 │       │       └── FlightBookingApplication.java  (Spring Boot entrypoint)
@@ -290,12 +343,12 @@ Base URL: `http://localhost:8080`
     ├── css/
     │   └── style.css                 <-- Minimal ultra-premium design system (Navy & Champagne)
     └── js/
-        └── app.js                    <-- Vanilla JS Fetch client, state & live preview
+        └── app.js                    <-- Vanilla JS Fetch client with relative API routing
 ```
 
 ---
 
-## 8. Original Console App Compatibility
+## 9. Original Console App Compatibility
 
 The original file [`FlightBookingApp.java`](file:///a:/kiran%20academy/231026/FlightBookingApp.java) is retained unchanged in the root directory. If an examiner requests to see the original console version, it can still be executed anytime:
 ```powershell

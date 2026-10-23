@@ -42,19 +42,36 @@ public class AeroLuxHttpServer {
 
     public static void main(String[] args) {
         int port = DEFAULT_PORT;
-        if (args.length > 0) {
+        
+        // Priority 1: Check PORT environment variable (standard for Render, Heroku, Cloud Run)
+        String envPort = System.getenv("PORT");
+        if (envPort != null && !envPort.trim().isEmpty()) {
+            try {
+                port = Integer.parseInt(envPort.trim());
+                System.out.println("Configuring port from PORT environment variable: " + port);
+            } catch (NumberFormatException e) {
+                System.err.println("Invalid PORT env var ('" + envPort + "'), using default: " + DEFAULT_PORT);
+            }
+        } else if (args.length > 0) {
+            // Priority 2: Command line argument
             try {
                 port = Integer.parseInt(args[0]);
+                System.out.println("Configuring port from command line argument: " + port);
             } catch (NumberFormatException ignored) {}
         }
 
-        // Locate frontend directory relative to current working directory
-        Path frontendDir = Paths.get("frontend").toAbsolutePath().normalize();
-        if (!Files.exists(frontendDir)) {
-            // Check fallback if running from inside backend or another folder
-            Path parentFrontend = Paths.get("..", "frontend").toAbsolutePath().normalize();
-            if (Files.exists(parentFrontend)) {
-                frontendDir = parentFrontend;
+        // Locate frontend directory: check FRONTEND_PATH env, then ./frontend, then ../frontend
+        String envFrontend = System.getenv("FRONTEND_PATH");
+        Path frontendDir;
+        if (envFrontend != null && !envFrontend.trim().isEmpty()) {
+            frontendDir = Paths.get(envFrontend.trim()).toAbsolutePath().normalize();
+        } else {
+            frontendDir = Paths.get("frontend").toAbsolutePath().normalize();
+            if (!Files.exists(frontendDir)) {
+                Path parentFrontend = Paths.get("..", "frontend").toAbsolutePath().normalize();
+                if (Files.exists(parentFrontend)) {
+                    frontendDir = parentFrontend;
+                }
             }
         }
 
@@ -62,6 +79,8 @@ public class AeroLuxHttpServer {
         System.out.println("   AEROLUX PREMIUM FLIGHT BOOKING SERVER");
         System.out.println("   Java 21 Pure Standard Library REST & Web Server");
         System.out.println("==================================================");
+        System.out.println("Host binding:       0.0.0.0 (All interfaces)");
+        System.out.println("Port:               " + port);
         System.out.println("Frontend directory: " + frontendDir);
 
         FlightBookingService service = new FlightBookingService();
@@ -69,21 +88,24 @@ public class AeroLuxHttpServer {
         try {
             appServer.start(port);
             System.out.println("\n>> Server successfully started!");
-            System.out.println(">> Open your browser at: http://localhost:" + port);
-            System.out.println(">> API Endpoints available:");
-            System.out.println("     GET  http://localhost:" + port + "/api/flights");
-            System.out.println("     GET  http://localhost:" + port + "/api/bookings/latest");
-            System.out.println("     POST http://localhost:" + port + "/api/bookings");
-            System.out.println(">> Press Ctrl+C in terminal to stop.");
+            System.out.println(">> Web UI & API available at: http://0.0.0.0:" + port);
+            System.out.println(">> Local URL:                 http://localhost:" + port);
+            System.out.println(">> Endpoints available:");
+            System.out.println("     GET  /api/health");
+            System.out.println("     GET  /api/flights");
+            System.out.println("     GET  /api/bookings/latest");
+            System.out.println("     POST /api/bookings");
             System.out.println("==================================================");
         } catch (IOException e) {
-            System.err.println("Failed to start server on port " + port + ": " + e.getMessage());
+            System.err.println("FATAL: Failed to start server on port " + port + ": " + e.getMessage());
+            System.exit(1);
         }
     }
 
     public void start(int port) throws IOException {
-        server = HttpServer.create(new InetSocketAddress(port), 0);
-        server.setExecutor(Executors.newVirtualThreadPerTaskExecutor()); // Java 21 Virtual Threads for high concurrency
+        // Explicitly bind to 0.0.0.0 to accept container / public traffic
+        server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 0);
+        server.setExecutor(Executors.newVirtualThreadPerTaskExecutor()); // Java 21 Virtual Threads
 
         // API Contexts
         server.createContext("/api/flights", new FlightsHandler());

@@ -1,0 +1,15 @@
+# Build outputs and compiled bytecode
+out/
+target/
+*.class
+
+# IDE and OS metadata
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs and environment
+*.log
+.env
