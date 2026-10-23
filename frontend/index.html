@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroLux — Travel Beyond Ordinary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Slim Elegant Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="brand">
+                <span class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"/>
+                    </svg>
+                </span>
+                <span class="brand-name">AeroLux</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#flights" class="nav-link">Flights</a>
+                <a href="#my-booking" class="nav-link">My Booking</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="status-indicator" id="connectionStatus" title="Java Server Status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connected</span>
+                </div>
+                <a href="#flights" class="btn btn-primary btn-nav">Book Flight</a>
+                <button class="menu-toggle" id="mobileToggle" aria-label="Toggle navigation">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="eyebrow">PREMIER DOMESTIC AVIATION</div>
+                    <h1 class="hero-title">Travel Beyond Ordinary.</h1>
+                    <p class="hero-subtitle">
+                        Discover your next destination with a seamless, comfortable booking experience.
+                    </p>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-image-frame">
+                        <img 
+                            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80" 
+                            alt="Commercial aircraft wing gliding above clouds" 
+                            class="hero-img"
+                            loading="eager"
+                        >
+                        <div class="hero-image-caption">
+                            <span>Direct Routes</span>
+                            <span class="bullet">•</span>
+                            <span>Guaranteed Seating</span>
+                            <span class="bullet">•</span>
+                            <span>Student Concessions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Single Elegant Horizontal Search Panel -->
+            <div class="search-panel-container">
+                <div class="search-panel">
+                    <form id="flightSearchForm" class="search-form">
+                        <div class="search-field">
+                            <label for="searchSource">From</label>
+                            <select id="searchSource" class="search-select">
+                                <option value="">All Origins</option>
+                                <option value="Pune">Pune (PNQ)</option>
+                                <option value="Mumbai">Mumbai (BOM)</option>
+                            </select>
+                        </div>
+
+                        <div class="search-divider"></div>
+
+                        <div class="search-field">
+                            <label for="searchDestination">To</label>
+                            <select id="searchDestination" class="search-select">
+                                <option value="">All Destinations</option>
+                                <option value="Delhi">Delhi (DEL)</option>
+                                <option value="Bengaluru">Bengaluru (BLR)</option>
+                                <option value="Hyderabad">Hyderabad (HYD)</option>
+                            </select>
+                        </div>
+
+                        <div class="search-divider"></div>
+
+                        <div class="search-field">
+                            <label for="searchPassengerType">Passenger</label>
+                            <select id="searchPassengerType" class="search-select">
+                                <option value="Regular">Regular (Standard)</option>
+                                <option value="Student">Student (10% Off)</option>
+                            </select>
+                        </div>
+
+                        <div class="search-divider"></div>
+
+                        <div class="search-field search-tickets-field">
+                            <label for="searchTickets">Seats</label>
+                            <input type="number" id="searchTickets" class="search-input" value="1" min="1" max="10">
+                        </div>
+
+                        <div class="search-actions">
+                            <button type="submit" class="btn btn-primary btn-search" id="searchSubmitBtn">
+                                Search Flights
+                            </button>
+                            <button type="button" class="btn-clear" id="searchResetBtn" title="Reset Filters">
+                                Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Available Flights Section -->
+        <section class="flights-section" id="flights">
+            <div class="section-container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-heading">Available Flights</h2>
+                        <p class="section-subheading" id="flightsCountText">Scheduled daily departures</p>
+                    </div>
+                    <div class="section-pill">
+                        <span class="gold-accent">✦</span>
+                        <span>10% Student Concession Available</span>
+                    </div>
+                </div>
+
+                <div class="flights-grid" id="flightsGrid">
+                    <!-- Flight cards dynamically rendered here -->
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading flight schedule...</p>
+                    </div>
+                </div>
+
+                <!-- Empty Filter State -->
+                <div class="empty-state hidden" id="emptyFlightsState">
+                    <h3>No matching flights found</h3>
+                    <p>Try resetting the origin or destination filters to view our full schedule.</p>
+                    <button class="btn btn-secondary" id="clearFilterBtn">View All Flights</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Booking (Latest Confirmed Booking) Section -->
+        <section class="my-booking-section" id="my-booking">
+            <div class="section-container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-heading">My Booking</h2>
+                        <p class="section-subheading">Your latest verified reservation from the Java system</p>
+                    </div>
+                </div>
+
+                <div class="booking-summary-wrap" id="bookingSummaryWrapper">
+                    <!-- Populated dynamically via app.js -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Refined Minimal Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <span class="brand-name">AeroLux</span>
+                <span class="footer-desc">Executive Domestic Aviation • Powered by Java OOP Engine</span>
+            </div>
+            <div class="footer-right">
+                <span>Pune</span>
+                <span>•</span>
+                <span>Mumbai</span>
+                <span>•</span>
+                <span>Delhi</span>
+                <span>•</span>
+                <span>Bengaluru</span>
+                <span>•</span>
+                <span>Hyderabad</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal Polished Booking Modal -->
+    <div class="modal-overlay hidden" id="bookingModalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <div class="modal-top">
+                <div>
+                    <span class="modal-eyebrow">FLIGHT RESERVATION</span>
+                    <h3 class="modal-title" id="modalTitle">Book Your Seat</h3>
+                </div>
+                <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+            </div>
+
+            <!-- Selected Flight Quick Header -->
+            <div class="selected-flight-bar" id="modalFlightSummary"></div>
+
+            <form id="bookingForm" class="modal-form">
+                <input type="hidden" id="bookingFlightCode" value="">
+
+                <div class="field-block">
+                    <label for="passengerName" class="field-label">Passenger Full Name</label>
+                    <input type="text" id="passengerName" class="field-input" placeholder="e.g. Rahul Sharma" required autocomplete="name">
+                    <div class="field-error" id="nameError"></div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-block flex-1">
+                        <label for="passengerAge" class="field-label">Age</label>
+                        <input type="number" id="passengerAge" class="field-input" placeholder="e.g. 21" min="1" max="120" required>
+                        <div class="field-error" id="ageError"></div>
+                    </div>
+
+                    <div class="field-block flex-1">
+                        <label for="bookingTickets" class="field-label">Number of Tickets</label>
+                        <div class="stepper-box">
+                            <button type="button" class="stepper-btn" id="modalTicketMinus" aria-label="Decrease tickets">−</button>
+                            <input type="number" id="bookingTickets" class="stepper-input" value="1" min="1" max="25" required>
+                            <button type="button" class="stepper-btn" id="modalTicketPlus" aria-label="Increase tickets">+</button>
+                        </div>
+                        <div class="field-error" id="ticketsError"></div>
+                    </div>
+                </div>
+
+                <!-- Passenger Category Toggle -->
+                <div class="field-block">
+                    <label class="field-label">Passenger Category</label>
+                    <div class="category-toggle">
+                        <label class="toggle-card">
+                            <input type="radio" name="passengerType" value="Regular" checked>
+                            <div class="toggle-card-content">
+                                <span class="toggle-title">Regular</span>
+                                <span class="toggle-sub">Standard adult fare (0% off)</span>
+                            </div>
+                        </label>
+                        <label class="toggle-card">
+                            <input type="radio" name="passengerType" value="Student">
+                            <div class="toggle-card-content">
+                                <div class="gold-badge">10% OFF</div>
+                                <span class="toggle-title">Student</span>
+                                <span class="toggle-sub">Student ID concession</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Clear Minimal Price Breakdown -->
+                <div class="price-summary-box">
+                    <div class="summary-line">
+                        <span>Base fare per seat</span>
+                        <span id="previewBaseFare">₹0.00</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Subtotal (<span id="previewTicketCount">1</span> ticket)</span>
+                        <span id="previewSubtotal">₹0.00</span>
+                    </div>
+                    <div class="summary-line discount-line" id="previewDiscountRow">
+                        <span>Student Concession (<span id="previewDiscountPercent">0%</span>)</span>
+                        <span id="previewDiscountAmount">-₹0.00</span>
+                    </div>
+                    <div class="summary-separator"></div>
+                    <div class="summary-line total-line">
+                        <span>Total Payable</span>
+                        <span class="total-amount" id="previewFinalFare">₹0.00</span>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="modalCancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="confirmBookingBtn">
+                        <span class="btn-text">Confirm Booking</span>
+                        <div class="spinner-sm hidden" id="bookingSpinner"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div class="modal-overlay hidden" id="confirmationModalOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <div class="modal-card confirmation-card">
+            <div class="confirmation-head">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <h3 class="modal-title" id="confirmTitle">Reservation Confirmed</h3>
+                <p class="confirmation-desc">Your flight ticket has been verified and recorded by the Java backend.</p>
+            </div>
+
+            <!-- Digital Boarding Pass -->
+            <div class="boarding-pass" id="confirmedBoardingPass"></div>
+
+            <div class="confirmation-footer">
+                <button type="button" class="btn btn-secondary" id="printPassBtn">Print Ticket</button>
+                <button type="button" class="btn btn-secondary" id="viewInSummaryBtn">View in My Booking</button>
+                <button type="button" class="btn btn-primary" id="bookAnotherBtn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
